@@ -1,0 +1,17 @@
+# Respaldos y archivos de SQL Server
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.trn
+
+# Visual Studio y SQL Server Management Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

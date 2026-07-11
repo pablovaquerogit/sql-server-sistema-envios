@@ -84,6 +84,13 @@ erDiagram
     RUTA {
         nvarchar Ruta PK
     }
+    
+    CONTEO_ENVIOS_CIUDAD {
+    nvarchar CiudadDestino PK
+    int CantidadEnvios
+    > `ConteoEnviosCiudad` es una tabla auxiliar actualizada automáticamente
+> por el trigger `TR_Nacional_ContarCiudad`.
+}
 ```
 
 La exclusividad entre `Nacional` e `Internacional` se controla mediante disparadores.

@@ -6,14 +6,13 @@ El proyecto aplica restricciones, disparadores y un procedimiento almacenado par
 
 ## Características principales
 
-- Modelo relacional compuesto por **11 tablas**.
+- Modelo relacional compuesto por **11 tablas**: 6 tablas principales y 5 tablas de relación o apoyo.
 - Gestión de paquetes nacionales e internacionales.
 - Relaciones entre conductores, camiones y rutas.
 - Llaves primarias, llaves foráneas y restricciones `CHECK`.
 - **4 disparadores** para validar y automatizar reglas de negocio.
-- **1 procedimiento almacenado** para consultar un paquete por código.
-- Datos de ejemplo para probar el funcionamiento.
-- Consultas y bloques de prueba incluidos en el script.
+- **1 procedimiento almacenado** para consultar paquetes.
+- Datos de ejemplo y pruebas controladas con transacciones.
 
 ## Reglas de negocio implementadas
 
@@ -84,14 +83,14 @@ erDiagram
     RUTA {
         nvarchar Ruta PK
     }
-    
+
     CONTEO_ENVIOS_CIUDAD {
-    nvarchar CiudadDestino PK
-    int CantidadEnvios
-    > `ConteoEnviosCiudad` es una tabla auxiliar actualizada automáticamente
-> por el trigger `TR_Nacional_ContarCiudad`.
-}
+        nvarchar CiudadDestino PK
+        int CantidadEnvios
+    }
 ```
+
+> `ConteoEnviosCiudad` es una tabla auxiliar actualizada automáticamente por el trigger `TR_Nacional_ContarCiudad`.
 
 La exclusividad entre `Nacional` e `Internacional` se controla mediante disparadores.
 
@@ -124,6 +123,26 @@ EXEC sp_ConsultarPaquete
     @Codigo = 'PKI005';
 ```
 
+## Demostración
+
+### Consulta de un paquete nacional
+
+El procedimiento almacenado devuelve los datos generales del paquete, su conductor, las rutas relacionadas y los camiones asociados.
+
+![Consulta de paquete nacional](images/consulta-paquete-nacional.png)
+
+### Validación de capacidad del camión
+
+El trigger impide registrar camiones cuya carga máxima sea menor a 250 kg o mayor a 1250 kg.
+
+![Validación de capacidad](images/trigger-camion-invalido.png)
+
+### Conteo automático por ciudad
+
+Al registrar un paquete nacional, el trigger actualiza automáticamente el número de envíos realizados a la ciudad de destino.
+
+![Conteo de envíos](images/conteo-envios-ciudad.png)
+
 ## Estructura del repositorio
 
 ```text
@@ -132,8 +151,12 @@ sql-server-sistema-envios/
 ├── .gitignore
 ├── sql/
 │   └── sistema_envios.sql
-└── docs/
-    └── documentacion_tecnica.pdf
+├── docs/
+│   └── documentacion_tecnica.pdf
+└── images/
+    ├── consulta-paquete-nacional.png
+    ├── trigger-camion-invalido.png
+    └── conteo-envios-ciudad.png
 ```
 
 ## Cómo ejecutar el proyecto
